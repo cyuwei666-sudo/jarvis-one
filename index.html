@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JARVIS ONE">
+<link rel="manifest" href="manifest.webmanifest">
+<title>JARVIS ONE</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2d;--panel2:#10243a;--line:#1d3853;--cyan:#55d7ff;--blue:#438cff;--muted:#8da6bf;--white:#eaf6ff;--green:#54d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123b5b 0%,#07111f 55%);color:var(--white);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:760px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(90px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 14px}.brand{letter-spacing:3px;font-size:14px;font-weight:800}.brand span{color:var(--cyan)}.status{font-size:11px;color:var(--green);border:1px solid #245a52;padding:6px 9px;border-radius:20px}
+.hero{text-align:center;padding:22px 0 20px}.orb{width:154px;height:154px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#1c6a8b 0%,#0c2b45 42%,#07111f 70%);box-shadow:0 0 32px #1a9dce55,inset 0 0 25px #45cfff33}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid #51d8ff88;border-radius:50%;inset:4px;animation:spin 12s linear infinite}.orb:after{inset:-8px;border-style:dashed;opacity:.55;animation-direction:reverse;animation-duration:22s}
+.orb b{font-size:27px;letter-spacing:5px;color:#b9f1ff;text-shadow:0 0 18px #4bdcff}
+@keyframes spin{to{transform:rotate(360deg)}}h1{font-size:24px;letter-spacing:2px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px}.section{margin:18px 0}.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px;font-size:13px;color:#b9d4e9;letter-spacing:1px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile,.panel{background:linear-gradient(145deg,#10243a,#0b1929);border:1px solid var(--line);border-radius:16px;padding:14px}.tile{min-height:90px;text-align:left}.tile .ico{font-size:20px;color:var(--cyan)}.tile strong{display:block;margin:8px 0 3px;font-size:14px}.tile small{color:var(--muted);font-size:11px}
+.chat{height:260px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:#081625;border:1px solid var(--line);border-radius:15px}.msg{max-width:88%;padding:10px 12px;border-radius:13px;line-height:1.45;font-size:13px;white-space:pre-wrap}.bot{align-self:flex-start;background:#112b42;border:1px solid #1c4965}.user{align-self:flex-end;background:#16476a}.composer{display:flex;gap:8px;margin-top:9px}.composer input{min-width:0;flex:1;background:#0c1b2b;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--white);outline:none}.btn{border:1px solid #2b6385;background:#123b59;border-radius:12px;padding:10px 13px}.btn.primary{background:linear-gradient(120deg,#167da9,#315fc1);border:0}.btn:active,.tile:active{transform:scale(.98)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.muted{color:var(--muted)}.market-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#0b1a2a;border:1px solid var(--line);padding:12px;border-radius:13px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:20px;margin:5px 0}.tag{font-size:10px;color:#f2c779;background:#4b3818;padding:4px 7px;border-radius:20px}.task{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #1b3045}.task:last-child{border:0}.task input{accent-color:#48c9f0}.nav{position:fixed;bottom:0;left:0;right:0;background:#07111fee;backdrop-filter:blur(18px);border-top:1px solid #1b344b;padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}.navinner{display:flex;justify-content:space-around;width:min(760px,100%)}.nav button{background:none;border:0;color:#7894ad;font-size:10px;display:grid;gap:4px;justify-items:center;min-width:55px}.nav button span{font-size:18px}.nav button.active{color:var(--cyan)}.view{display:none}.view.active{display:block}.field{width:100%;background:#091827;color:var(--white);border:1px solid var(--line);padding:11px;border-radius:10px;margin:6px 0 12px}.note{font-size:11px;color:#91a9be;line-height:1.5}.orb.listening{box-shadow:0 0 55px #40dfffaa,inset 0 0 30px #45cfff77}.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">◈ JARVIS <span>ONE</span></div><div class="status">● SYSTEM ONLINE · PROTOTYPE</div></header>
+<main>
+<section id="home" class="view active">
+<div class="hero"><div class="orb" id="orb"><b>J.A.R.V.I.S</b></div><h1 id="greeting">早上好。</h1><div class="sub" id="subtitle">你的私人智能中枢 · Your personal intelligence</div>
+<div class="row" style="justify-content:center;margin-top:14px"><button class="btn primary" id="voiceBtn">🎙 开始语音</button><button class="btn" id="langBtn">中文 / EN</button></div></div>
+<div class="section"><div class="section-title">COMMAND CENTER <span class="muted">快捷入口</span></div><div class="grid">
+<button class="tile" data-go="market"><div class="ico">⌁</div><strong>金融市场</strong><small>Market intelligence</small></button>
+<button class="tile" data-go="intel"><div class="ico">◉</div><strong>情报中心</strong><small>Research & vision</small></button>
+<button class="tile" data-go="automation"><div class="ico">⟳</div><strong>自动化任务</strong><small>Tasks & routines</small></button>
+<button class="tile" data-go="memory"><div class="ico">▤</div><strong>长期记忆</strong><small>Personal memory</small></button>
+</div></div>
+<div class="section"><div class="section-title">JARVIS CHAT <span class="muted">双语对话</span></div><div class="chat" id="chat"><div class="msg bot">系统已就绪。我是 JARVIS ONE。你可以输入指令，或尝试语音交互。\nSystem ready. How may I assist you?</div></div><div class="composer"><input id="chatInput" placeholder="告诉贾维斯你需要什么…"><button class="btn primary" id="sendBtn">发送</button></div><p class="note">当前为本地原型：对话指令可触发演示逻辑；接入云端 AI 后才具备完整推理与工具调用能力。</p></div>
+</section>
+<section id="market" class="view">
+<div class="section-title">MARKET INTELLIGENCE <span class="tag">演示数据 · 非实时</span></div>
+<div class="panel"><h3 style="margin:0 0 5px">市场监控中心</h3><p class="note">此处先展示数据面板结构。连接 Longbridge 后替换为真实行情及时间戳。</p><div class="market-grid">
+<div class="metric"><small>SPX · 示例</small><strong>—</strong><small>等待行情连接</small></div><div class="metric"><small>NASDAQ · 示例</small><strong>—</strong><small>等待行情连接</small></div><div class="metric"><small>期权鲸鱼池</small><strong>未连接</strong><small>OI / Volume / Premium</small></div><div class="metric"><small>期权墙</small><strong>未连接</strong><small>Gamma / Strike / Expiry</small></div></div></div>
+<div class="section"><div class="section-title">WATCHLIST</div><div class="panel"><p class="muted">尚未连接实时行情服务。</p><button class="btn" id="watchBtn">添加演示关注标的</button><div id="watchlist"></div></div></div>
+</section>
+<section id="intel" class="view"><div class="section-title">INTELLIGENCE CENTER</div><div class="panel"><h3>研究与视觉分析</h3><p class="note">第一版提供入口与本地记录；云端接入后可分析新闻、图片、PDF、截图和研究资料。</p><label>研究主题</label><input class="field" id="researchInput" placeholder="例如：NVDA 最新财报与期权市场"><button class="btn primary" id="researchBtn">创建研究任务</button><div id="researchList"></div></div><div class="panel section"><h3>文件与视觉</h3><p class="note">可在正式版本中上传图片、截图和文档，交由视觉模型分析。此原型暂不上传文件。</p></div></section>
+<section id="automation" class="view"><div class="section-title">AUTOMATION CENTER</div><div class="panel"><h3>任务管理</h3><div class="row"><input class="field" style="flex:1;margin:0" id="taskInput" placeholder="添加一个任务"><button class="btn primary" id="addTask">添加</button></div><div id="tasks"></div><p class="note">任务保存在当前设备浏览器。本地原型不会在关闭网页后主动运行或推送通知。</p></div><div class="panel section"><h3>未来自动化</h3><p class="note">云端定时巡检 · 市场阈值预警 · 每日简报 · 邮件与日历联动</p></div></section>
+<section id="memory" class="view"><div class="section-title">MEMORY & SETTINGS</div><div class="panel"><h3>JARVIS 记忆库</h3><p class="note">保存你主动添加的偏好，仅存储在此浏览器。</p><textarea class="field" id="memoryInput" rows="4" placeholder="例如：我偏好中文回答；关注美股个股期权…"></textarea><div class="row"><button class="btn primary" id="saveMemory">保存记忆</button><button class="btn" id="clearMemory">清空本地数据</button></div><div id="memorySaved" class="note"></div></div><div class="panel section"><h3>语音与语言</h3><label>界面语言</label><select class="field" id="language"><option value="zh">简体中文</option><option value="en">English</option></select><label>语音播报</label><select class="field" id="speech"><option value="on">开启</option><option value="off">关闭</option></select><p class="note">语音识别能力受 iOS 版本、Safari 和系统权限影响；若不可用，可继续使用文字输入。</p></div></section>
+</main></div>
+<nav class="nav"><div class="navinner">
+<button class="active" data-tab="home"><span>⌂</span>HOME</button><button data-tab="market"><span>⌁</span>MARKET</button><button data-tab="intel"><span>◉</span>INTEL</button><button data-tab="automation"><span>⟳</span>TASKS</button><button data-tab="memory"><span>▤</span>MEMORY</button>
+</div></nav>
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('j1_'+k))??d}catch{return d}},set(k,v){localStorage.setItem('j1_'+k,JSON.stringify(v))}};
+let lang=store.get('lang','zh'), speechOn=store.get('speech','on')==='on';
+function tab(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+$$('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$$('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
+function say(t){if(!speechOn||!('speechSynthesis'in window))return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=/[\u4e00-\u9fff]/.test(t)?'zh-CN':'en-US';speechSynthesis.speak(u)}
+function addMsg(t,who='bot'){let d=document.createElement('div');d.className='msg '+who;d.textContent=t;$('#chat').append(d);$('#chat').scrollTop=$('#chat').scrollHeight}
+function respond(q){let s=q.toLowerCase(),a;
+if(/市场|行情|market|stock|期权|options|whale/.test(s)){a='金融模块已收到请求。当前行情接口尚未连接，因此不会编造实时价格。下一步接入 Longbridge 后，我可以读取行情、期权链、OI、成交量、IV 和 Gamma。';tab('market')}
+else if(/任务|提醒|task|remind/.test(s)){a='自动化中心已为你打开。你可以先创建本地任务；云端调度与推送服务将在后续版本接入。';tab('automation')}
+else if(/记住|记忆|remember/.test(s)){a='我已打开记忆中心。请把希望保存的偏好写入记忆库并点击保存。';tab('memory')}
+else if(/你好|hello|hi\b/.test(s)){a=lang==='zh'?'你好。我是 JARVIS ONE。今天需要我协助什么？':'Hello. I am JARVIS ONE. What can I do for you today?'}
+else{a='收到。我已记录这条指令到当前对话。完整 AI 推理与外部工具执行需要在下一阶段连接云端 AI Core。';}
+addMsg(a);say(a)}
+$('#sendBtn').onclick=()=>{let q=$('#chatInput').value.trim();if(!q)return;addMsg(q,'user');$('#chatInput').value='';respond(q)};
+$('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#sendBtn').click()});
+$('#voiceBtn').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addMsg('当前 Safari 未提供可用的网页语音识别。请使用文字输入，或使用 iOS 键盘听写。');return}
+let r=new SR();r.lang=lang==='zh'?'zh-CN':'en-US';r.interimResults=false;r.onstart=()=>$('#orb').classList.add('listening');r.onend=()=>$('#orb').classList.remove('listening');r.onerror=()=>addMsg('语音识别暂不可用，请检查麦克风权限或使用键盘听写。');r.onresult=e=>{let q=e.results[0][0].transcript;addMsg(q,'user');respond(q)};r.start()};
+$('#langBtn').onclick=()=>{lang=lang==='zh'?'en':'zh';store.set('lang',lang);$('#greeting').textContent=lang==='zh'?'早上好。':'Good day.';$('#subtitle').textContent=lang==='zh'?'你的私人智能中枢 · Your personal intelligence':'Your personal intelligence hub'};
+$('#language').value=lang;$('#language').onchange=e=>{lang=e.target.value;store.set('lang',lang);$('#greeting').textContent=lang==='zh'?'早上好。':'Good day.'};$('#speech').value=speechOn?'on':'off';$('#speech').onchange=e=>{speechOn=e.target.value==='on';store.set('speech',e.target.value)};
+let tasks=store.get('tasks',[]);function renderTasks(){$('#tasks').innerHTML='';tasks.forEach((t,i)=>{let d=document.createElement('div');d.className='task';let c=document.createElement('input');c.type='checkbox';c.checked=t.done;c.onchange=()=>{tasks[i].done=c.checked;store.set('tasks',tasks);renderTasks()};let s=document.createElement('span');s.textContent=t.text;s.style.flex='1';if(t.done)s.style.textDecoration='line-through';let x=document.createElement('button');x.className='btn';x.textContent='×';x.onclick=()=>{tasks.splice(i,1);store.set('tasks',tasks);renderTasks()};d.append(c,s,x);$('#tasks').append(d)})}renderTasks();
+$('#addTask').onclick=()=>{let v=$('#taskInput').value.trim();if(!v)return;tasks.push({text:v,done:false});store.set('tasks',tasks);$('#taskInput').value='';renderTasks()};
+let memory=store.get('memory','');$('#memoryInput').value=memory;$('#memorySaved').textContent=memory?'已载入本地记忆。':'暂无已保存记忆。';$('#saveMemory').onclick=()=>{memory=$('#memoryInput').value;store.set('memory',memory);$('#memorySaved').textContent='本地记忆已保存。'};$('#clearMemory').onclick=()=>{if(confirm('确定清除本地任务、记忆和语言设置？')){['memory','tasks','lang','speech'].forEach(k=>localStorage.removeItem('j1_'+k));location.reload()}};
+let watch=[];$('#watchBtn').onclick=()=>{if(!watch.includes('NVDA'))watch.push('NVDA');if(!watch.includes('AAPL'))watch.push('AAPL');$('#watchlist').textContent='演示关注列表：'+watch.join(' · ')};
+let research=store.get('research',[]);function renderResearch(){let el=$('#researchList');el.innerHTML='';research.forEach(x=>{let p=document.createElement('p');p.className='note';p.textContent='• '+x;el.append(p)})}renderResearch();$('#researchBtn').onclick=()=>{let v=$('#researchInput').value.trim();if(!v)return;research.unshift(v);store.set('research',research);$('#researchInput').value='';renderResearch()};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
